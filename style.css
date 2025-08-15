@@ -1,0 +1,45 @@
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #058aae;
+}
+
+h5 {
+  font-weight: 300;
+  color: #0000009f;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 640px;
+  height: 480px;
+}
+/* stacked elements fill container exactly */
+.video-wrapper video,
+.video-wrapper canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+
+/* canvas should not block clicks */
+#output { pointer-events: none; z-index: 2; }
+#webcam  { z-index: 1; background: black; border: red; }
+
+/* small placeholder shown before start (compact, avoids huge gap) */
+#camera-placeholder-small {
+  width: 320px;
+  height: 80px;
+  border-radius: 6px;
+}
+
+#gesture-result {
+  font-size: 1.5rem;   /* Bigger text */
+  color: #040405;      /* Blue color (optional) */
+  text-align: center;  /* Center the text */
+}
+
+/* optional: smooth transition when swapping */
+.fade-in { animation: fadeIn 200ms ease-in; }
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
